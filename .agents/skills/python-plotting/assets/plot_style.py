@@ -3,14 +3,30 @@
 import holoviews as hv  # type: ignore[import-untyped]
 
 SERIES_COLORS = ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9")
+PLOT_WIDTH = 1200
+PLOT_HEIGHT = 550
+
+
+def layout_panel_size(
+    columns: int, available_width: int = PLOT_WIDTH
+) -> tuple[int, int]:
+    """Return a starting width and height in pixels for one panel in a layout row."""
+    if columns < 1:
+        raise ValueError("A layout needs at least one column.")
+    panel_width = (available_width - 20 * (columns - 1)) // columns
+    if panel_width <= 0:
+        raise ValueError("The available width must leave room for each panel.")
+    panel_height = min(PLOT_HEIGHT, max(280, round(panel_width * 0.58)))
+    return panel_width, panel_height
 
 
 def configure_bokeh_plots() -> None:
     """Set session-wide plot defaults. Call once at notebook or application startup."""
     hv.extension("bokeh")
+    hv.Dimension.unit_format = " in {unit}"
     frame = {
-        "width": 760,
-        "height": 420,
+        "width": PLOT_WIDTH,
+        "height": PLOT_HEIGHT,
         "bgcolor": "white",
         "show_grid": True,
         "gridstyle": {"grid_line_color": "#E2E6EA"},
