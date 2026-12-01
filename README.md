@@ -8,6 +8,8 @@ OpenCode reads [AGENTS.md](AGENTS.md) as the personal baseline in this checkout.
 
 [`better-commits`](.agents/skills/better-commits/SKILL.md) ships with this checkout. To use it in another repo, copy its directory into that project's `.agents/skills/`. With a real change staged, ask **“Use @better-commits to suggest a message for the staged diff.”** Asking for a message leaves the index and history untouched.
 
+Use [`python-coding`](.agents/skills/python-coding/SKILL.md) to write or review a script or package. For example, ask **“Make this analysis report a missing column before it starts the hour-long calculation.”** The skill also covers typing, docstrings, Hatch and uv, and how to test measurement helpers without operating equipment.
+
 With [`human-readify`](.agents/skills/human-readify/SKILL.md), **“Summarize what we decided in `notes.md`”** produces a plain-English note you can read without the chat. **“Convert this transcript to Markdown”** changes only the formatting. The speakers' words stay in their original language, including any repetitions.
 
 To restore the upstream skills, run this from the repository root with Git and Node.js available:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Coding"
+  short_description: "Write and check Python in the project environment"
+  default_prompt: "Use $python-coding to fix this Python script and verify the change with the command its users run."
