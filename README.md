@@ -10,6 +10,8 @@ OpenCode reads [AGENTS.md](AGENTS.md) as the personal baseline in this checkout.
 
 Use [`python-coding`](.agents/skills/python-coding/SKILL.md) to write or review a script or package. For example, ask **“Make this analysis report a missing column before it starts the hour-long calculation.”** The skill also covers typing, docstrings, Hatch and uv, and how to test measurement helpers without operating equipment.
 
+Use [`python-plotting`](.agents/skills/python-plotting/SKILL.md) to give HoloViews figures a common style. [See the example plot](.agents/skills/python-plotting/assets/preview.png), or ask **“Plot these two runs on the same axes and keep their colors consistent across figures.”**
+
 With [`human-readify`](.agents/skills/human-readify/SKILL.md), **“Summarize what we decided in `notes.md`”** produces a plain-English note you can read without the chat. **“Convert this transcript to Markdown”** changes only the formatting. The speakers' words stay in their original language, including any repetitions.
 
 To restore the upstream skills, run this from the repository root with Git and Node.js available:
