@@ -2,14 +2,18 @@
 
 A personal collection of agent instructions and skills for work and hobby projects.
 
-## First use
+## Use in OpenCode
 
-From the repository root, with Git and Node.js available:
+OpenCode reads [AGENTS.md](AGENTS.md) as the personal baseline in this checkout. To share the same file across projects, add its absolute path to `instructions` in your [global OpenCode config](https://opencode.ai/docs/rules/#configuration). Each project keeps its own [glossary](GLOSSARY.md) and chooses its skills.
+
+[`better-commits`](.agents/skills/better-commits/SKILL.md) ships with this checkout. To use it in another repo, copy its directory into that project's `.agents/skills/`. With a real change staged, ask **“Use @better-commits to suggest a message for the staged diff.”** Asking for a message leaves the index and history untouched.
+
+To restore the upstream skills, run this from the repository root with Git and Node.js available:
 
 ```sh
 npx --yes skills@1.9.1 install --agent opencode --frozen-lockfile
 ```
 
-Restart OpenCode in this folder and ask it to **use `grill-with-docs`** to design a change. It interviews you about the decisions and records agreed terms in [GLOSSARY.md](GLOSSARY.md).
+Ask **“Use @grill-with-docs to design a change.”** It interviews you about the decisions and records agreed terms in the project glossary.
 
 [`grill-with-docs`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/grill-with-docs) and its two supporting skills, `grilling` and `domain-modeling`, are maintained by [Matt Pocock](https://github.com/mattpocock/skills). `skills-lock.json` records their source and revision. The installer places local copies under `.agents/skills/`.
