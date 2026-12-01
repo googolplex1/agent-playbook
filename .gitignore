@@ -1,0 +1,4 @@
+# Restored from skills-lock.json. Keep ignores specific so local skills stay visible.
+/.agents/skills/domain-modeling/
+/.agents/skills/grill-with-docs/
+/.agents/skills/grilling/
