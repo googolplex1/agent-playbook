@@ -1,9 +1,16 @@
 ---
 name: better-commits
-description: Use when preparing a Git commit, splitting work into milestones, or writing or reviewing a message for staged changes.
+description: Prepare one Git commit per working milestone, or draft or review a message from the staged diff. Use for requests like "commit the fix", "how should I split these changes?", or "suggest a commit message".
 ---
 
-1. Read `git status --short --branch` and `git diff --cached`. The staged diff is what the commit will contain. Inspect unstaged changes with `git diff` and read relevant untracked files before staging them.
-2. Name the one working milestone the diff delivers. Stage only its paths or hunks. If unrelated work is already staged, leave the index intact and resolve the scope with the user before committing. If asked only for a message, leave the index and history untouched.
-3. Write the shortest subject that identifies the change. Start with a third-person present-tense verb: `Adds`, `Fixes`, `Removes`, `Refactors`, `Balances`. Prefer `Fixes rounding at the refund limit` to `Updates payment code`. Add a blank line and a body only when the reason, trade-off or consequence helps the reader. Omit co-author and generated-with trailers.
-4. Before committing, run the checks relevant to the milestone, `git diff --cached --check`, and review the final staged diff against the message. After committing, inspect `git show -1 --format=full --stat` and `git status --short --branch` to confirm what landed and what remains.
+# Better commits
+
+Read `git status --short --branch` and `git diff --cached`. Identify the outcome a reader of `git log` should understand.
+
+- **Draft or review a message:** Describe only the staged diff. If nothing is staged, say so. If the diff mixes independent changes, point out the split. Leave the index and history untouched.
+- **Propose a split:** Inspect the unstaged diff and relevant untracked files too. Group changes by working outcome, keeping a fix with its regression test. Return the proposed order without staging anything.
+- **Make a commit:** Stage only the requested milestone. For a partially staged file, compare `git diff` with `git diff --cached` before adding more hunks. If unrelated work is already staged, ask which changes belong; preserve the user's staging in the meantime.
+
+Write the shortest subject that names the outcome. Start with a third-person present-tense verb: `Fixes rounding at the refund limit`, not `Fix refund calculation` or `Updates payments`. For a nontrivial change, add a blank line and explain the reason or trade-off when it helps. Omit `Co-Authored-By` and generated-with trailers.
+
+Before committing, run the milestone's relevant checks and `git diff --cached --check`. Re-read the staged diff against the message, then commit the reviewed index without path arguments. Verify the resulting message and files with `git show -1 --format=full --stat`; use `git status --short --branch` to report what remains.
