@@ -17,3 +17,5 @@ npx --yes skills@1.9.1 install --agent opencode --frozen-lockfile
 Ask **“Use @grill-with-docs to design a change.”** It interviews you about the decisions and records agreed terms in the project glossary.
 
 [`grill-with-docs`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/grill-with-docs) and its two supporting skills, `grilling` and `domain-modeling`, are maintained by [Matt Pocock](https://github.com/mattpocock/skills). `skills-lock.json` records their source and revision. The installer places local copies under `.agents/skills/`.
+
+Use OpenAI's [`@skill-creator`](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator) to write or revise a local skill. The same lockfile pins it. Its `scripts/quick_validate.py` checks skill frontmatter and requires Python with PyYAML.

@@ -21,6 +21,14 @@
       "sourceType": "github",
       "skillPath": "skills/productivity/grilling/SKILL.md",
       "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7"
+    },
+    "skill-creator": {
+      "source": "openai/skills",
+      "ref": "main",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "sourceType": "github",
+      "skillPath": "skills/.system/skill-creator/SKILL.md",
+      "computedHash": "a617b59ca9bc4cf6e15744b6fe4896f1408eac4c1c2d072cc066f720148b59e0"
     }
   }
 }
