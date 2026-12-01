@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plain English for Markdown"
+  short_description: "Write notes people can follow without the chat"
+  default_prompt: "Use $human-readify to turn these notes into a Markdown handoff that a teammate can read without the original conversation."

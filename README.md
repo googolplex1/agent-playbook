@@ -8,6 +8,8 @@ OpenCode reads [AGENTS.md](AGENTS.md) as the personal baseline in this checkout.
 
 [`better-commits`](.agents/skills/better-commits/SKILL.md) ships with this checkout. To use it in another repo, copy its directory into that project's `.agents/skills/`. With a real change staged, ask **“Use @better-commits to suggest a message for the staged diff.”** Asking for a message leaves the index and history untouched.
 
+When you ask the agent to save a conversation as Markdown, you should be able to read the note later without reopening the chat. The baseline asks the agent to use [`human-readify`](.agents/skills/human-readify/SKILL.md) whenever it writes Markdown. You can simply ask, **“Save what we decided and why in `notes.md`.”**
+
 To restore the upstream skills, run this from the repository root with Git and Node.js available:
 
 ```sh
