@@ -19,6 +19,8 @@ Write the way you would explain the result to a colleague. Use a subject and a v
 
 Keep technical terms when they name something precisely. Use the project's glossary and briefly explain unfamiliar shorthand on first use. Headings, tables, and checkboxes can stay short. Use sentences where a reader would otherwise have to guess how the items relate.
 
+Consider a small Mermaid diagram (or another format the reader can view) when it makes a process, decision, or relationship easier to follow. For example, a flowchart can show where a failed check sends the reader next. If a sentence or a short list is clearer, use that instead.
+
 When summarizing a source, cut repetition first. Keep the numbers, units, conditions, and uncertainty that affect the conclusion. Preserve commands, identifiers, links, and machine-readable fields when editing the surrounding prose.
 
 **Example handoff**
