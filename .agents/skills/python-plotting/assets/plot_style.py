@@ -1,10 +1,26 @@
 """Shared HoloViews defaults for Bokeh figures."""
 
 import holoviews as hv  # type: ignore[import-untyped]
+from bokeh.palettes import interp_palette
 
 SERIES_COLORS = ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9")
 PLOT_WIDTH = 1200
 PLOT_HEIGHT = 550
+
+
+def failure_count_palette(tested: int) -> list[str]:
+    """Return one color per failure count (0..tested) for a fixed-size device sample.
+
+    All devices failing takes precedence over one failure. Use this scale only
+    for complete pass/fail outcomes; label unavailable points "No data".
+    """
+    if tested < 1:
+        raise ValueError("A failure-count scale needs at least one tested device.")
+    green, yellow, purple = "#16804B", "#F5D547", "#692D84"
+    if tested == 1:
+        return [green, purple]
+    orange_to_red = interp_palette(("#F59341", "#B22222"), tested - 2)
+    return [green, yellow, *orange_to_red, purple]
 
 
 def layout_panel_size(
