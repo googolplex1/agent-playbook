@@ -28,7 +28,7 @@ For a **maximum**, either plot the raw measurement with `RdYlGn_r` centered on t
 
 ![Device failure grid: 0/4 is green, 1/4 yellow, 2/4 orange, 3/4 red, 4/4 purple, and No data gray.](../assets/failure-grid.png)
 
-Use this recipe when each available point summarizes a complete group of the same size. List the *planned* settings so a missing point still has a cell. Here `None` means no data point is available; it says nothing about whether a test ran. Never fill a missing count with zero. If only some device outcomes are available, use a neutral cell labeled “Incomplete” with the known counts instead of assigning a failure color.
+Use this recipe when each available point summarizes a complete group of the same size. List the *planned* settings so a missing point still has a cell. Here `None` means no data point is available; it says nothing about whether a test ran. Never fill a missing count with zero. Draw an incomplete group the same way: give it the neutral fill and put a label such as “Incomplete: 3/4 results” where the count would go.
 
 ```python
 import holoviews as hv
@@ -65,7 +65,9 @@ failure_grid = (heat * counts).opts(
 
 The half-integer limits center each color on a whole count. Build the palette from the number tested, **never the largest failure count in the data**: a grid with at most 2/4 failures must not show purple. Validate aggregated inputs before plotting: both counts must be integers with `0 ≤ failed ≤ tested`. Use one agreed outcome per device and setting; if only pass counts are available, `failed = tested − passed` works only when every tested device has exactly one pass or fail outcome.
 
-If denominators differ, split count grids by sample size or use a fraction map labeled with the counts. For a categorical overview across groups of different sizes, classify each cell against its own group: handle unavailable or incomplete data first, then check whether **all failed** before assigning yellow for **one failed and all others passed**. Keep 1/1 and 20/20 visibly labeled. If the question is how well either estimates a population rate, include a binomial interval when its sampling assumptions fit. For many devices, do not ask readers to distinguish dozens of orange shades; group counts into stated ranges or show failure fraction plus counts.
+To compare groups of different sizes, draw one count grid per sample size, or map the failure fraction and label each cell with its counts. For a categorical overview across groups of different sizes, classify each cell against its own group: handle unavailable or incomplete data first, then check whether **all failed** before assigning yellow for **one failed and all others passed**. Keep 1/1 and 20/20 visibly labeled. If the question is how well either estimates a population rate, include a binomial interval when its sampling assumptions fit. For many devices, do not ask readers to distinguish dozens of orange shades; group counts into stated ranges or show failure fraction plus counts.
+
+The printed counts carry this plot for readers who cannot tell the green from the red, and in a grayscale print, where the two come out as similar grays. If the grid is too dense for the counts to fit, split it into panels until they do, or show the failure fraction on a sequential scale.
 
 ## Evidence behind the choices
 

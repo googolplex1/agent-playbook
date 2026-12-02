@@ -1,4 +1,4 @@
 interface:
   display_name: "Python Plotting"
-  short_description: "Give HoloViews figures a consistent visual style"
+  short_description: "Plot measurements clearly with a shared HoloViews style"
   default_prompt: "Use $python-plotting to compare two series from my DataFrame in a clearly labeled HoloViews plot."
